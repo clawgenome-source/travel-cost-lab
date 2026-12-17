@@ -1,0 +1,194 @@
+---
+// src/pages/disclaimer/index.astro - 免責事項ページ（料金変動注記・ステマ規制対応）
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../config/site.config';
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: '免責事項', href: '/disclaimer/' },
+];
+---
+
+<Layout
+  title="免責事項"
+  currentPath="/disclaimer/"
+  description={`${siteConfig.siteName}の免責事項（宿泊料金・航空券価格・セール条件の変動、広告表記、著作権等）を掲載しています。`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="legal-page">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="/">ホーム</a></li>
+            <li aria-current="page">免責事項</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">免責事項</h1>
+        <p class="page-description">
+          {siteConfig.siteName}をご利用いただく際の免責事項および注意事項をご案内します。
+        </p>
+      </div>
+    </header>
+
+    <div class="legal-body">
+      <div class="container">
+        <section class="legal-section">
+          <h2>1. 掲載情報の正確性および料金・条件の変動について</h2>
+          <p>
+            当サイトでは、可能な限り正確な情報を掲載するよう努めておりますが、誤情報が含まれたり、情報の鮮度が古くなったりする場合がございます。
+          </p>
+          <p>
+            特に、<strong>宿泊料金・航空券価格・セールやクーポンの適用条件・会員特典・ポイント還元率・キャンセル規定などは、時期・曜日・空室状況・各事業者の規約改定等により予告なく変動いたします。</strong>記事内に記載された価格や割引率は調査時点における一例であり、同様の価格や結果を保証するものではありません。
+          </p>
+          <p>
+            ご予約・ご購入・お申し込みの際は、<strong>最新情報を必ず各公式サイトにてご確認のうえ</strong>、最終支払額やキャンセルポリシーにご納得いただいてからお手続きください。
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>2. 損害等の責任について</h2>
+          <p>
+            当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますのでご了承ください。旅行予約、クレジットカードのお申し込み、その他サービスのご契約に関する最終的なご判断は、利用者様ご自身の責任にて行っていただきますようお願いいたします。
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>3. 外部リンク・提携サイトについて</h2>
+          <p>
+            当サイトからリンクやバナーなどによって他のサイト（宿泊予約サイト、航空会社、クレジットカード会社、自治体ページ等）へ移動された場合、移動先サイトで提供される情報、サービス、商品等について当サイトは一切の責任を負いません。
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>4. 広告・アフィリエイト表記（PR表記）</h2>
+          <p>{siteConfig.prDisclosure.bannerText}</p>
+          <p>
+            当サイトでは、景品表示法（ステルスマーケティング規制）を遵守し、アフィリエイト広告を利用しているコンテンツにおいて「{siteConfig.prDisclosure.shortLabel}」等の表示を行っております。なお、掲載記事における比較・評価は、調査時点の料金データや実体験に基づき中立的な視点で作成しております。
+          </p>
+        </section>
+
+        <section class="legal-section">
+          <h2>5. 著作権・引用について</h2>
+          <p>
+            当サイトに掲載されている文章、表データ、画像等の著作物の無断転載・無断複製を禁止します。引用を行う場合は、著作権法上認められた範囲内で引用元（当サイト名および該当ページURL）を明記してください。
+          </p>
+        </section>
+
+        <div class="legal-meta">
+          <p>制定日：2025年1月1日</p>
+          <p>最終改定日：2026年12月17日</p>
+          <p>関連ページ：<a href="/about/">運営者情報</a> / <a href="/privacy/">プライバシーポリシー</a> / <a href="/contact/">お問い合わせ</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .legal-page {
+    background: var(--color-bg);
+  }
+
+  .page-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .page-title {
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-description {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 720px;
+    margin: 0;
+  }
+
+  .legal-body {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .legal-body .container {
+    max-width: 820px;
+  }
+
+  .legal-section {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .legal-section h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .legal-section p {
+    color: var(--color-text-secondary);
+  }
+
+  .legal-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-meta {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .legal-meta p {
+    margin-bottom: var(--space-xs);
+  }
+
+  .legal-meta p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .legal-section {
+      padding: var(--space-lg);
+    }
+  }
+</style>
